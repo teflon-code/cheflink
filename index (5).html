@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chef Link Catering Services | Premium Event Catering in Kenya</title>
+<meta name="description" content="Chef Link Catering Services — Premium event catering in Kenya. Weddings, corporate events, private dining. 93 five-star reviews. Book now.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5EDD6;
+    --gold-dark: #9A7A2E;
+    --white: #FAFAF8;
+    --off-white: #F2EDE4;
+    --charcoal: #1C1C1C;
+    --text-mid: #4A4437;
+    --text-light: #8A7E70;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 5vw;
+    height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 40px rgba(0,0,0,0.07); }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold-dark); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--white) !important;
+    padding: 9px 22px !important;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    transition: background 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--gold-dark) !important; }
+  .nav-cta::after { display: none !important; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px;
+    background: none; border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    width: 24px; height: 1.5px;
+    background: var(--charcoal);
+    transition: 0.3s;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(250,250,248,0.97) 0%, rgba(242,237,228,0.88) 40%, rgba(201,168,76,0.08) 100%),
+      url('https://images.unsplash.com/photo-1555244162-803834f70033?w=1600&q=80') center/cover no-repeat;
+  }
+
+  .hero-grain {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* Gold orb */
+  .hero-orb {
+    position: absolute;
+    right: 8vw; top: 50%;
+    transform: translateY(-50%);
+    width: min(45vw, 580px); height: min(45vw, 580px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--gold-light) 0%, var(--gold) 40%, var(--gold-dark) 100%);
+    opacity: 0.12;
+    filter: blur(60px);
+    animation: pulse 8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-50%) scale(1.06); }
+  }
+
+  .hero-image-frame {
+    position: absolute;
+    right: 5vw; top: 50%;
+    transform: translateY(-50%);
+    width: min(38vw, 480px);
+    height: min(50vw, 620px);
+    border-radius: 3px;
+    overflow: hidden;
+    animation: fadeSlideLeft 1.2s cubic-bezier(.16,1,.3,1) 0.4s both;
+  }
+  .hero-image-frame::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(to bottom, transparent 60%, rgba(250,250,248,0.5));
+  }
+  .hero-image-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: saturate(0.9) contrast(1.05);
+  }
+
+  /* Gold corner brackets */
+  .hero-image-frame::after {
+    content: '';
+    position: absolute; inset: 16px; z-index: 2;
+    border: 1px solid rgba(201,168,76,0.4);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 5vw;
+    max-width: 680px;
+    animation: fadeSlideRight 1.2s cubic-bezier(.16,1,.3,1) 0.2s both;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before, .hero-badge::after {
+    content: '';
+    width: 28px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-dark);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--text-mid);
+    line-height: 1.8;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem;
+    margin-bottom: 2.8rem;
+  }
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--gold-dark);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--white);
+    padding: 14px 32px;
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-radius: 2px;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    display: inline-block;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+  .btn-primary:hover {
+    background: var(--gold-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--gold);
+    color: var(--gold-dark);
+    padding: 14px 32px;
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-radius: 2px;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-outline:hover {
+    background: var(--gold-pale);
+    transform: translateY(-2px);
+  }
+
+  /* ─── SECTION WRAPPER ─── */
+  section { padding: 100px 5vw; }
+
+  .section-label {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 36px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold-dark); }
+
+  .section-sub {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--text-mid);
+    line-height: 1.8;
+    max-width: 540px;
+  }
+
+  /* ─── DIVIDER ─── */
+  .gold-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0;
+    opacity: 0.5;
+  }
+
+  /* ─── ABOUT ─── */
+  #about {
+    background: var(--off-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6vw;
+    align-items: center;
+  }
+
+  .about-images {
+    position: relative;
+    height: 540px;
+  }
+  .about-img-main {
+    position: absolute;
+    left: 0; top: 0;
+    width: 75%; height: 85%;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+  .about-img-accent {
+    position: absolute;
+    right: 0; bottom: 0;
+    width: 50%; height: 55%;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    border: 6px solid var(--white);
+  }
+  .about-gold-block {
+    position: absolute;
+    left: -20px; bottom: 40px;
+    width: 80px; height: 80px;
+    background: var(--gold);
+    opacity: 0.15;
+    border-radius: 2px;
+  }
+
+  .about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .feature-item {
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .feature-icon {
+    width: 32px; height: 32px;
+    background: var(--gold-pale);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.85rem;
+  }
+  .feature-text {
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+  .feature-text strong {
+    display: block;
+    color: var(--charcoal);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--white); text-align: center; }
+
+  .services-intro { max-width: 600px; margin: 0 auto 4rem; }
+  .services-intro .section-label { justify-content: center; }
+  .services-intro .section-label::before { display: none; }
+  .services-intro .section-label::after {
+    content: '';
+    width: 36px; height: 1px;
+    background: var(--gold);
+  }
+  .services-intro .section-sub { margin: 0 auto; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 3rem 2.5rem;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(.16,1,.3,1);
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--gold-pale), var(--gold), var(--gold-pale));
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { transform: translateY(-4px); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-card img {
+    width: 100%; height: 200px;
+    object-fit: cover;
+    border-radius: 1px;
+    margin-bottom: 1.5rem;
+    filter: saturate(0.85);
+    transition: filter 0.4s;
+  }
+  .service-card:hover img { filter: saturate(1.1); }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--gold-pale);
+    line-height: 1;
+    position: absolute;
+    right: 1.5rem; top: 1.5rem;
+  }
+
+  .service-category {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .service-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    text-decoration: none;
+    font-weight: 500;
+    transition: gap 0.3s;
+  }
+  .service-link:hover { gap: 12px; }
+
+  /* ─── PACKAGES ─── */
+  #packages { background: var(--charcoal); color: var(--white); }
+  #packages .section-label { color: var(--gold-light); }
+  #packages .section-label::before { background: var(--gold-light); }
+  #packages .section-title { color: var(--white); }
+  #packages .section-sub { color: rgba(255,255,255,0.6); }
+
+  .packages-header {
+    max-width: 600px;
+    margin-bottom: 4rem;
+  }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .package-card {
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2.5rem 2rem;
+    border-radius: 2px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+    background: rgba(255,255,255,0.03);
+  }
+  .package-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+  }
+  .package-card.featured {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+  .package-card.featured::before {
+    content: 'Most Popular';
+    position: absolute;
+    top: -1px; right: 2rem;
+    background: var(--gold);
+    color: var(--charcoal);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 4px 12px;
+  }
+
+  .package-tier {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+  .package-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .package-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .package-price span {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.5);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+  }
+  .package-desc {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .package-features { list-style: none; margin-bottom: 2rem; }
+  .package-features li {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.7);
+    padding: 6px 0;
+    display: flex; align-items: center; gap: 8px;
+    line-height: 1.4;
+  }
+  .package-features li::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .btn-gold-outline {
+    display: block;
+    text-align: center;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 12px;
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .btn-gold-outline:hover, .package-card.featured .btn-gold-outline {
+    background: var(--gold);
+    color: var(--charcoal);
+  }
+  .package-card.featured .btn-gold-outline:hover {
+    background: var(--gold-dark);
+    border-color: var(--gold-dark);
+  }
+
+  /* ─── GALLERY ─── */
+  #gallery { background: var(--off-white); overflow: hidden; }
+
+  .gallery-intro {
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+
+  .gallery-masonry {
+    columns: 3;
+    column-gap: 16px;
+  }
+
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    overflow: hidden;
+    border-radius: 2px;
+    position: relative;
+  }
+  .gallery-item img {
+    width: 100%;
+    display: block;
+    transition: transform 0.6s cubic-bezier(.16,1,.3,1), filter 0.4s;
+    filter: saturate(0.85);
+  }
+  .gallery-item:hover img {
+    transform: scale(1.04);
+    filter: saturate(1.15);
+  }
+  .gallery-item .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(28,28,28,0.6) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex; align-items: flex-end;
+    padding: 1.2rem;
+  }
+  .gallery-item:hover .overlay { opacity: 1; }
+  .overlay-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.9);
+  }
+
+  /* ─── REVIEWS ─── */
+  #reviews { background: var(--white); }
+
+  .reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+
+  .reviews-score {
+    text-align: right;
+  }
+  .score-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 600;
+    color: var(--gold-dark);
+    line-height: 1;
+  }
+  .score-stars { color: var(--gold); font-size: 1.1rem; margin: 4px 0; }
+  .score-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 2px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  }
+  .review-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.1);
+  }
+
+  .review-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--gold-pale);
+    margin-bottom: -0.5rem;
+  }
+
+  .review-text {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--text-mid);
+    line-height: 1.8;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .review-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gold-dark);
+    flex-shrink: 0;
+  }
+  .author-name {
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--charcoal);
+  }
+  .author-event {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+  .review-stars { color: var(--gold); font-size: 0.8rem; }
+
+  /* ─── BOOKING ─── */
+  #booking {
+    background: linear-gradient(135deg, var(--off-white) 0%, var(--gold-pale) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  #booking::before {
+    content: 'BOOK';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22vw;
+    font-weight: 600;
+    color: rgba(201,168,76,0.06);
+    right: -2vw; bottom: -3vw;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .booking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6vw;
+    align-items: start;
+  }
+
+  .booking-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+    margin-top: 2.5rem;
+  }
+  .booking-info h3:first-of-type { margin-top: 0; }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    margin-bottom: 0.75rem;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .contact-item:hover { color: var(--gold-dark); }
+  .contact-icon {
+    width: 36px; height: 36px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    flex-shrink: 0;
+    font-size: 0.9rem;
+  }
+
+  .mpesa-block {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 1.5rem;
+    margin-top: 0.5rem;
+  }
+  .mpesa-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #00A651;
+    margin-bottom: 0.5rem;
+  }
+  .mpesa-num {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    letter-spacing: 0.05em;
+  }
+  .mpesa-note {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  /* Form */
+  .booking-form {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 3rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+  }
+
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.4rem;
+  }
+  .form-sub {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+  }
+  .form-group.full { grid-column: 1 / -1; }
+
+  .form-group label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    border: 1px solid var(--border);
+    background: var(--white);
+    padding: 11px 14px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    padding: 15px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover {
+    background: var(--gold-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+  }
+
+  .whatsapp-cta {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 1rem;
+    padding: 12px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    border-radius: 2px;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .whatsapp-cta:hover {
+    background: #1dba57;
+    transform: translateY(-2px);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.7);
+    padding: 60px 5vw 40px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4vw;
+    margin-bottom: 3rem;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 1rem;
+    display: block;
+    text-decoration: none;
+  }
+  .footer-logo span { color: var(--gold); }
+
+  .footer-desc {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.5);
+    max-width: 280px;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-social { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .social-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--charcoal);
+  }
+
+  .footer-col h4 {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul a {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-col ul a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ─── FLOAT BUTTONS ─── */
+  .float-buttons {
+    position: fixed;
+    right: 24px; bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 500;
+  }
+  .float-btn {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .float-btn:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  }
+  .float-wa { background: #25D366; color: white; }
+  .float-call { background: var(--gold); color: white; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeSlideRight {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes fadeSlideLeft {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  .fade-up-2 { transition-delay: 0.15s; }
+  .fade-up-3 { transition-delay: 0.3s; }
+  .fade-up-4 { transition-delay: 0.45s; }
+
+  /* ─── MOBILE NAV ─── */
+  .mobile-menu {
+    position: fixed; top: 72px; left: 0; right: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 5vw 2rem;
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: 0.4s cubic-bezier(.16,1,.3,1);
+    z-index: 999;
+    pointer-events: none;
+  }
+  .mobile-menu.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+  .mobile-menu a {
+    display: block;
+    font-size: 1.1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    color: var(--charcoal);
+    text-decoration: none;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold-dark); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    .packages-grid { grid-template-columns: repeat(2, 1fr); }
+    .packages-grid .package-card:last-child { grid-column: 1 / -1; max-width: 400px; }
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    #about { grid-template-columns: 1fr; }
+    .about-images { height: 360px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .packages-grid .package-card:last-child { max-width: 100%; }
+    .reviews-grid { grid-template-columns: 1fr 1fr; }
+    .booking-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-masonry { columns: 2; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-image-frame { display: none; }
+    .hero-content { max-width: 100%; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 70px 5vw; }
+    .services-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .reviews-header { flex-direction: column; gap: 1rem; align-items: flex-start; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .gallery-masonry { columns: 1; }
+    .hero-stats { gap: 1.5rem; }
+    .booking-form { padding: 2rem 1.5rem; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Float Buttons -->
+<div class="float-buttons">
+  <a href="https://wa.me/254728054755" class="float-btn float-wa" target="_blank" title="Chat on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+  <a href="tel:+254728054755" class="float-btn float-call" title="Call Us">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+  </a>
+</div>
+
+<!-- Nav -->
+<nav id="main-nav">
+  <a href="#hero" class="nav-logo">Chef<span>Link</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#packages" onclick="closeMobile()">Packages</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#booking" onclick="closeMobile()">Book Now</a>
+</div>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-orb"></div>
+
+  <div class="hero-image-frame">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=85" alt="Elegant food presentation by Chef Link">
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Premier Event Catering · Nairobi, Kenya</div>
+    <h1 class="hero-title">
+      Where Every Meal<br>
+      Becomes a <em>Cherished</em><br>
+      Memory
+    </h1>
+    <p class="hero-sub">
+      Chef Link Catering Services brings culinary excellence to your weddings, corporate events, and private occasions — crafted with passion, served with grace.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">93</div>
+        <div class="stat-label">5★ Reviews</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Events Catered</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Reserve Your Date</a>
+      <a href="#packages" class="btn-outline">View Packages</a>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- About -->
+<section id="about">
+  <div class="about-images fade-up">
+    <div class="about-gold-block"></div>
+    <img class="about-img-main" src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=800&q=80" alt="Chef Link team preparing an event">
+    <img class="about-img-accent" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Beautifully plated dish">
+  </div>
+  <div>
+    <div class="section-label fade-up">Our Story</div>
+    <h2 class="section-title fade-up fade-up-2">Crafting <em>Extraordinary</em><br>Culinary Experiences</h2>
+    <p class="section-sub fade-up fade-up-3">
+      Chef Link Catering Services is Kenya's trusted name for premium event catering. From intimate private dinners to grand corporate galas and breathtaking weddings, we bring together the finest ingredients, expert chefs, and meticulous service to create moments your guests will never forget.
+    </p>
+    <div class="about-features fade-up fade-up-4">
+      <div class="feature-item">
+        <div class="feature-icon">🍽️</div>
+        <div class="feature-text">
+          <strong>Expert Chefs</strong>
+          Seasoned culinary professionals with passion
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🌿</div>
+        <div class="feature-text">
+          <strong>Fresh Ingredients</strong>
+          Locally sourced, premium quality produce
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">✨</div>
+        <div class="feature-text">
+          <strong>White-Glove Service</strong>
+          Professional staff for every occasion
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📋</div>
+        <div class="feature-text">
+          <strong>Custom Menus</strong>
+          Tailored to your theme & preferences
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- Services -->
+<section id="services">
+  <div class="services-intro">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Events We <em>Specialise</em> In</h2>
+    <p class="section-sub">From intimate gatherings to large-scale productions, we bring the same excellence and attention to detail to every event.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <span class="service-num">01</span>
+      <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80" alt="Wedding catering">
+      <div class="service-category">Celebrations</div>
+      <h3 class="service-name">Wedding Catering</h3>
+      <p class="service-desc">Your wedding deserves perfection. We craft bespoke menus, elegant setups, and seamless service so your day remains unforgettable for all the right reasons.</p>
+      <a href="#booking" class="service-link">Enquire Now →</a>
+    </div>
+    <div class="service-card fade-up fade-up-2">
+      <span class="service-num">02</span>
+      <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80" alt="Corporate event catering">
+      <div class="service-category">Professional</div>
+      <h3 class="service-name">Corporate Events</h3>
+      <p class="service-desc">Impress clients, reward teams, and elevate your brand. We deliver polished catering solutions for conferences, product launches, board dinners, and office events.</p>
+      <a href="#booking" class="service-link">Enquire Now →</a>
+    </div>
+    <div class="service-card fade-up fade-up-3">
+      <span class="service-num">03</span>
+      <img src="https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=600&q=80" alt="Private dining">
+      <div class="service-category">Private</div>
+      <h3 class="service-name">Private Dining</h3>
+      <p class="service-desc">Birthday celebrations, family gatherings, garden parties, and intimate occasions. We bring a restaurant-quality experience directly to your chosen venue.</p>
+      <a href="#booking" class="service-link">Enquire Now →</a>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-num">04</span>
+      <img src="https://images.unsplash.com/photo-1626200926746-fc784c2a5c37?w=600&q=80" alt="Buffet catering">
+      <div class="service-category">Buffet Style</div>
+      <h3 class="service-name">Buffet Setups</h3>
+      <p class="service-desc">Grand, abundant, and beautifully presented buffets for events of all sizes — featuring a curated selection of Kenyan, continental, and international cuisine.</p>
+      <a href="#booking" class="service-link">Enquire Now →</a>
+    </div>
+    <div class="service-card fade-up fade-up-2">
+      <span class="service-num">05</span>
+      <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80" alt="Desserts and confectionery">
+      <div class="service-category">Sweet Endings</div>
+      <h3 class="service-name">Desserts & Cakes</h3>
+      <p class="service-desc">Stunning custom cakes, elaborate dessert tables, and sweet stations that delight the eye and the palate — a perfect finale for every celebration.</p>
+      <a href="#booking" class="service-link">Enquire Now →</a>
+    </div>
+    <div class="service-card fade-up fade-up-3">
+      <span class="service-num">06</span>
+      <img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?w=600&q=80" alt="Cocktail and drinks service">
+      <div class="service-category">Refreshments</div>
+      <h3 class="service-name">Cocktail & Bar Service</h3>
+      <p class="service-desc">Signature mocktails, curated beverages, and bar setups to complement your menu. Our bartenders craft drinks that match your event's theme and energy.</p>
+      <a href="#booking" class="service-link">Enquire Now →</a>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- Packages -->
+<section id="packages">
+  <div class="packages-header">
+    <div class="section-label fade-up">Pricing</div>
+    <h2 class="section-title fade-up fade-up-2">Choose Your <em>Package</em></h2>
+    <p class="section-sub fade-up fade-up-3">Transparent, all-inclusive pricing designed for every occasion and budget. All packages include professional service staff, setup, and takedown.</p>
+  </div>
+
+  <div class="packages-grid">
+    <div class="package-card fade-up">
+      <div class="package-tier">Entry Level</div>
+      <div class="package-name">Essential</div>
+      <div class="package-price">KES 1,500 <span>/ per head</span></div>
+      <p class="package-desc">Perfect for smaller gatherings, office lunches, and casual events of 20–80 guests.</p>
+      <ul class="package-features">
+        <li>3-course meal (starter, main, dessert)</li>
+        <li>Choice of 2 main dishes</li>
+        <li>Soft drinks & water included</li>
+        <li>Professional service staff (1:25 ratio)</li>
+        <li>Standard tableware & linens</li>
+        <li>Setup & cleanup included</li>
+      </ul>
+      <a href="#booking" class="btn-gold-outline">Book Essential</a>
+    </div>
+
+    <div class="package-card featured fade-up fade-up-2">
+      <div class="package-tier">Most Popular</div>
+      <div class="package-name">Premier</div>
+      <div class="package-price">KES 3,500 <span>/ per head</span></div>
+      <p class="package-desc">Ideal for weddings, corporate galas, and milestone events of 50–300 guests.</p>
+      <ul class="package-features">
+        <li>5-course gourmet meal</li>
+        <li>Choice of 4 main dishes (Kenyan & Continental)</li>
+        <li>Welcome drinks & canapés on arrival</li>
+        <li>Dedicated event coordinator</li>
+        <li>Premium tableware, linen & centrepieces</li>
+        <li>Bar service (soft drinks, juices, water)</li>
+        <li>Live cooking stations available</li>
+        <li>Custom menu design</li>
+      </ul>
+      <a href="#booking" class="btn-gold-outline">Book Premier</a>
+    </div>
+
+    <div class="package-card fade-up fade-up-3">
+      <div class="package-tier">Ultra Premium</div>
+      <div class="package-name">Prestige</div>
+      <div class="package-price">Custom <span>pricing</span></div>
+      <p class="package-desc">The ultimate catering experience for exclusive events — fully bespoke, no compromises.</p>
+      <ul class="package-features">
+        <li>Fully custom chef-designed menu</li>
+        <li>Private chef assigned to your event</li>
+        <li>Premium floral & décor coordination</li>
+        <li>Butler & silver-service staffing</li>
+        <li>Luxury tableware & crystal glassware</li>
+        <li>Full bar setup with mixologists</li>
+        <li>Dessert & cake table</li>
+        <li>Priority support & on-site management</li>
+      </ul>
+      <a href="#booking" class="btn-gold-outline">Request Proposal</a>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider" style="background:linear-gradient(to right, transparent, rgba(201,168,76,0.3), transparent);"></div>
+
+<!-- Gallery -->
+<section id="gallery">
+  <div class="gallery-intro">
+    <div class="section-label fade-up">Our Work</div>
+    <h2 class="section-title fade-up fade-up-2">Moments We've <em>Created</em></h2>
+    <p class="section-sub fade-up fade-up-3">A glimpse into the events and experiences we've had the privilege of crafting for our incredible clients.</p>
+  </div>
+
+  <div class="gallery-masonry">
+    <div class="gallery-item fade-up">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Gourmet plated dinner">
+      <div class="overlay"><span class="overlay-text">Gourmet Plated Dinner</span></div>
+    </div>
+    <div class="gallery-item fade-up fade-up-2">
+      <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80" alt="Wedding reception">
+      <div class="overlay"><span class="overlay-text">Elegant Wedding Reception</span></div>
+    </div>
+    <div class="gallery-item fade-up fade-up-3">
+      <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80" alt="Dessert spread">
+      <div class="overlay"><span class="overlay-text">Artisan Dessert Table</span></div>
+    </div>
+    <div class="gallery-item fade-up">
+      <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80" alt="African cuisine spread">
+      <div class="overlay"><span class="overlay-text">Kenyan Cuisine Showcase</span></div>
+    </div>
+    <div class="gallery-item fade-up fade-up-2">
+      <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=600&q=80" alt="Corporate buffet">
+      <div class="overlay"><span class="overlay-text">Corporate Buffet Setup</span></div>
+    </div>
+    <div class="gallery-item fade-up fade-up-3">
+      <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=600&q=80" alt="Catering team at work">
+      <div class="overlay"><span class="overlay-text">Behind the Scenes</span></div>
+    </div>
+    <div class="gallery-item fade-up">
+      <img src="https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=600&q=80" alt="Garden party setup">
+      <div class="overlay"><span class="overlay-text">Garden Party Elegance</span></div>
+    </div>
+    <div class="gallery-item fade-up fade-up-2">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Chef's special">
+      <div class="overlay"><span class="overlay-text">Chef's Signature Dish</span></div>
+    </div>
+    <div class="gallery-item fade-up fade-up-3">
+      <img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?w=600&q=80" alt="Cocktail hour">
+      <div class="overlay"><span class="overlay-text">Cocktail Hour</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- Reviews -->
+<section id="reviews">
+  <div class="reviews-header">
+    <div>
+      <div class="section-label fade-up">Testimonials</div>
+      <h2 class="section-title fade-up fade-up-2">What Our Clients <em>Say</em></h2>
+    </div>
+    <div class="reviews-score fade-up">
+      <div class="score-num">4.9</div>
+      <div class="score-stars">★★★★★</div>
+      <div class="score-label">93 Verified Reviews</div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="review-quote">"</div>
+      <p class="review-text">Chef Link made our wedding reception absolutely magical. The food was divine — every guest complimented the spread. The team was professional, punctual, and nothing short of extraordinary.</p>
+      <div class="review-author">
+        <div class="author-avatar">A</div>
+        <div>
+          <div class="author-name">Amina & David K.</div>
+          <div class="author-event">Wedding Reception · 250 Guests</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up fade-up-2">
+      <div class="review-quote">"</div>
+      <p class="review-text">We hired Chef Link for our annual company dinner and they exceeded all expectations. The presentation was stunning, the service was impeccable, and the food was absolutely outstanding.</p>
+      <div class="review-author">
+        <div class="author-avatar">P</div>
+        <div>
+          <div class="author-name">Patricia Wanjiku</div>
+          <div class="author-event">Corporate Gala · Nairobi</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up fade-up-3">
+      <div class="review-quote">"</div>
+      <p class="review-text">From consultation to cleanup, Chef Link was seamless. My daughter's birthday buffet was spectacular — the guests are still talking about it three months later. Highly recommend!</p>
+      <div class="review-author">
+        <div class="author-avatar">J</div>
+        <div>
+          <div class="author-name">James Otieno</div>
+          <div class="author-event">Private Birthday Party</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-quote">"</div>
+      <p class="review-text">The team handled our product launch beautifully. Cocktails, canapés, and a sit-down dinner for 150 — flawlessly executed. Our clients were very impressed. We will be using Chef Link exclusively.</p>
+      <div class="review-author">
+        <div class="author-avatar">S</div>
+        <div>
+          <div class="author-name">Sarah Mwangi</div>
+          <div class="author-event">Product Launch Event</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up fade-up-2">
+      <div class="review-quote">"</div>
+      <p class="review-text">Incredible value for the quality delivered. The Premier Package was worth every shilling. Our guests were treated to a 5-star experience and the dessert table was absolutely gorgeous.</p>
+      <div class="review-author">
+        <div class="author-avatar">M</div>
+        <div>
+          <div class="author-name">Michael Kariuki</div>
+          <div class="author-event">Anniversary Gala · Karen</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up fade-up-3">
+      <div class="review-quote">"</div>
+      <p class="review-text">We've used Chef Link for three corporate events now and they never disappoint. Consistent, professional, delicious. Their custom menu design process alone is worth recommending them for.</p>
+      <div class="review-author">
+        <div class="author-avatar">C</div>
+        <div>
+          <div class="author-name">Christine Njoki</div>
+          <div class="author-event">Recurring Corporate Client</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- Booking -->
+<section id="booking">
+  <div class="booking-grid">
+    <div class="booking-info">
+      <div class="section-label fade-up">Get In Touch</div>
+      <h2 class="section-title fade-up fade-up-2">Reserve Your <em>Date</em></h2>
+      <p class="section-sub fade-up fade-up-3" style="margin-bottom:2.5rem;">Dates fill up quickly, especially for weekends. Reach out today and let us help you plan a culinary experience your guests will cherish.</p>
+
+      <h3 class="fade-up">Call or WhatsApp</h3>
+      <a href="tel:+254728054755" class="contact-item fade-up">
+        <div class="contact-icon">📞</div>
+        +254 728 054 755
+      </a>
+      <a href="https://wa.me/254728054755" class="contact-item fade-up" target="_blank">
+        <div class="contact-icon">💬</div>
+        Chat on WhatsApp
+      </a>
+
+      <h3 class="fade-up">Follow & Connect</h3>
+      <a href="https://www.facebook.com/cheflink/" class="contact-item fade-up" target="_blank">
+        <div class="contact-icon">f</div>
+        facebook.com/cheflink
+      </a>
+      <a href="https://www.linkedin.com/company/chef-link-catering-services-limited" class="contact-item fade-up" target="_blank">
+        <div class="contact-icon">in</div>
+        Chef Link on LinkedIn
+      </a>
+      <a href="https://cheflink.co.ke/" class="contact-item fade-up" target="_blank">
+        <div class="contact-icon">🌐</div>
+        cheflink.co.ke
+      </a>
+
+      <h3 class="fade-up" style="margin-top:2rem;">M-Pesa Payment</h3>
+      <div class="mpesa-block fade-up">
+        <div class="mpesa-logo">M-PESA</div>
+        <div class="mpesa-num">0728 054 755</div>
+        <div class="mpesa-note">Send to Till or Paybill — details provided upon booking confirmation</div>
+      </div>
+    </div>
+
+    <div class="booking-form fade-up">
+      <div class="form-title">Make a Booking Enquiry</div>
+      <div class="form-sub">Fill in your details and we'll get back to you within 24 hours.</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your full name" id="name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+254 7XX XXX XXX" id="phone">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" id="email">
+        </div>
+        <div class="form-group">
+          <label>Event Type</label>
+          <select id="event-type">
+            <option value="">Select event type</option>
+            <option>Wedding Catering</option>
+            <option>Corporate Event</option>
+            <option>Private Dining</option>
+            <option>Birthday / Celebration</option>
+            <option>Cocktail / Garden Party</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Event Date</label>
+          <input type="date" id="event-date">
+        </div>
+        <div class="form-group">
+          <label>Number of Guests</label>
+          <select id="guests">
+            <option value="">Estimated guests</option>
+            <option>Under 30</option>
+            <option>30 – 80</option>
+            <option>80 – 150</option>
+            <option>150 – 300</option>
+            <option>300+</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group full">
+        <label>Package Interest</label>
+        <select id="package">
+          <option value="">Select a package</option>
+          <option>Essential — KES 1,500/head</option>
+          <option>Premier — KES 3,500/head</option>
+          <option>Prestige — Custom Pricing</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Additional Details</label>
+        <textarea id="message" placeholder="Tell us about your event — venue, theme, dietary requirements, special requests…"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Send Enquiry ✦</button>
+      <a href="https://wa.me/254728054755?text=Hi%20Chef%20Link%2C%20I%20would%20like%20to%20enquire%20about%20catering%20for%20my%20upcoming%20event." class="whatsapp-cta" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Or Message Us Directly on WhatsApp
+      </a>
+      <div id="form-success" style="display:none; margin-top:1rem; padding:12px; background:var(--gold-pale); border:1px solid var(--gold); border-radius:2px; text-align:center; font-size:0.85rem; color:var(--gold-dark);">
+        ✦ Thank you! Your enquiry has been received. We'll be in touch within 24 hours.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#hero" class="footer-logo">Chef<span>Link</span></a>
+      <p class="footer-desc">Premium catering services for weddings, corporate events, and private occasions across Nairobi and Kenya. Excellence in every bite.</p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/cheflink/" class="social-btn" target="_blank" title="Facebook">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/chef-link-catering-services-limited" class="social-btn" target="_blank" title="LinkedIn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://wa.me/254728054755" class="social-btn" target="_blank" title="WhatsApp">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="https://cheflink.co.ke/" class="social-btn" target="_blank" title="Website">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Wedding Catering</a></li>
+        <li><a href="#services">Corporate Events</a></li>
+        <li><a href="#services">Private Dining</a></li>
+        <li><a href="#services">Buffet Setups</a></li>
+        <li><a href="#services">Desserts & Cakes</a></li>
+        <li><a href="#services">Bar Service</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Packages</h4>
+      <ul>
+        <li><a href="#packages">Essential</a></li>
+        <li><a href="#packages">Premier</a></li>
+        <li><a href="#packages">Prestige</a></li>
+        <li><a href="#booking">Custom Quote</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+254728054755">+254 728 054 755</a></li>
+        <li><a href="https://wa.me/254728054755" target="_blank">WhatsApp</a></li>
+        <li><a href="https://cheflink.co.ke/" target="_blank">cheflink.co.ke</a></li>
+        <li><a href="https://www.facebook.com/cheflink/" target="_blank">Facebook</a></li>
+        <li><a href="https://www.linkedin.com/company/chef-link-catering-services-limited" target="_blank">LinkedIn</a></li>
+        <li><a href="#booking">Book Now</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 Chef Link Catering Services Limited. All rights reserved.</div>
+    <div>Nairobi, Kenya &nbsp;·&nbsp; <a href="https://cheflink.co.ke/" style="color:var(--gold-light); text-decoration:none;" target="_blank">cheflink.co.ke</a></div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  let menuOpen = false;
+  hamburger.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+  });
+  function closeMobile() {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit
+  function submitForm() {
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const email = document.getElementById('email').value;
+    const eventType = document.getElementById('event-type').value;
+
+    if (!name || !phone) {
+      alert('Please enter your name and phone number.');
+      return;
+    }
+
+    const msg = document.getElementById('form-success');
+    msg.style.display = 'block';
+
+    // Also open WhatsApp with details
+    const message = encodeURIComponent(
+      `Hi Chef Link! I'd like to enquire about catering.\n\n` +
+      `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nEvent: ${eventType}\n\nPlease get back to me. Thank you!`
+    );
+    setTimeout(() => {
+      window.open(`https://wa.me/254728054755?text=${message}`, '_blank');
+    }, 800);
+  }
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => {
+          a.style.color = '';
+          if (a.getAttribute('href') === '#' + entry.target.id) {
+            a.style.color = 'var(--gold-dark)';
+          }
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => io.observe(s));
+</script>
+</body>
+</html>
